@@ -1,11 +1,17 @@
-from django.forms import ModelForm
+from django import forms
+from products.models import Products
 
-from products.models import Product
 
 
-class ProductForm(forms.Form):
-    name = forms.CharField()
 
-    #class Meta:
-    #    model = Product
-    #    fields = '__all__'
+
+class ProductForm(forms.ModelForm):
+    class Meta:
+        model = Products
+        fields = [
+            'name',
+            'description',
+            'price',
+            'count',
+            'category'
+        ]
