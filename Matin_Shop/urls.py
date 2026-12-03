@@ -25,6 +25,7 @@ urlpatterns = [
     path('users/', include('users.urls')),
     path('cart/', include('carts.urls')),
     path('orders/', include('orders.urls')),
+    path('home/', include('home.urls')),
     path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
 ]

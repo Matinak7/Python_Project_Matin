@@ -1,11 +1,19 @@
-from rest_framework.views import APIView
-from django.http import JsonResponse
-from rest_framework.response import Response
-from products.models import Products
-from products.serializers import  ProductsSerializerV3
 from rest_framework import generics
 
+from products.models import Products
+from products.serializers import ProductsSerializer
+from products.permissions import IsAdminOrReadOnly
+from products.paginations import ProductPagination
 
-class ProductsGenericView(generics.ListAPIView):
+
+class ProductListCreateView(generics.ListCreateAPIView):
     queryset = Products.objects.all()
-    serializer_class = ProductsSerializerV3
+    serializer_class = ProductsSerializer
+    permission_classes = [IsAdminOrReadOnly]
+    pagination_class = ProductPagination
+
+
+class ProductDetailView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Products.objects.all()
+    serializer_class = ProductsSerializer
+    permission_classes = [IsAdminOrReadOnly]

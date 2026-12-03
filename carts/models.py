@@ -9,6 +9,17 @@ from products.models import Products
 
 
 
+
+
+
+
+
+
+
+
+
+
+
 class Cart(models.Model):
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL,
@@ -42,3 +53,11 @@ class CartItem(models.Model):
 
     def __str__(self):
         return self.product.name
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['cart', 'product'],
+                name='unique_cart_product'
+            )
+        ]
